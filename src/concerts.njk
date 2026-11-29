@@ -39,18 +39,25 @@ eleventyComputed:
 
 <section class="section section--tight">
   <h2>{{ t.pastHeading }}</h2>
-  <ul class="concert-list">
-    {% for item in collections.pastConcerts %}
+  {% for item in collections.pastConcerts %}
+  {% set itemYear = item.data.date | yearOf %}
+  {% set prevItem = collections.pastConcerts[loop.index0 - 1] %}
+  {% set prevYear = prevItem.data.date | yearOf if prevItem else "" %}
+  {% if loop.first or itemYear != prevYear %}
+    {% if not loop.first %}</ul>{% endif %}
+    <h3 class="concert-year">{{ itemYear }}</h3>
+    <ul class="concert-list">
+  {% endif %}
     <li class="concert-item" data-date="{{ item.data.date | isoDate }}">
       <p class="concert-date">{{ item.data.date | dateDisplay(locale.intlLocale) }}</p>
       <div class="concert-details">
-        <h3>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}</h3>
+        <h4>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}</h4>
         {% if item.data.venue %}<p class="concert-venue">{% if item.data.address %}<a href="{{ item.data.venue | mapUrl(item.data.address) }}" target="_blank" rel="noopener">{{ item.data.venue }} — {{ item.data.address }}</a>{% else %}{{ item.data.venue }}{% endif %}</p>{% endif %}
         {% if item.data.blurb %}<p>{% if locale.code == 'cs' %}{{ item.data.blurbCs }}{% else %}{{ item.data.blurb }}{% endif %}</p>{% endif %}
       </div>
     </li>
-    {% endfor %}
-  </ul>
+  {% if loop.last %}</ul>{% endif %}
+  {% endfor %}
 </section>
 
 <script src="/assets/js/concerts.js"></script>

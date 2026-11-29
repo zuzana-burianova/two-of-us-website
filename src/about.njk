@@ -30,20 +30,15 @@ eleventyComputed:
 <section class="section section--tight">
   <p class="section-eyebrow">{{ t.meetTheBand }}</p>
   <h2>{{ t.twoPeople }}</h2>
-  <div class="grid grid--2">
-    <div class="member-card">
-      <img src="/assets/images/members-couch.jpg" alt="Tomáš and Zuzana">
-      <div class="member-body">
-        <h3>{{ s.members[0].name }}</h3>
-        <p class="role">{{ s.members[0].role }}</p>
+  <div class="member-duo">
+    <img src="/assets/images/live-vertical.jpg" alt="Tomáš and Zuzana performing together at Backdoors Bar">
+    <div class="member-duo-roles">
+      {% for m in s.members %}
+      <div class="member-card member-card--flat">
+        <h3>{{ m.name }}</h3>
+        <p class="role">{{ m.role }}</p>
       </div>
-    </div>
-    <div class="member-card">
-      <img src="/assets/images/studio.jpg" alt="Recording vocals in the studio">
-      <div class="member-body">
-        <h3>{{ s.members[1].name }}</h3>
-        <p class="role">{{ s.members[1].role }}</p>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
