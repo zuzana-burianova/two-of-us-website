@@ -461,6 +461,34 @@ img { max-width: 100%; display: block; }
   background: #fff;
 }
 .form-grid textarea { resize: vertical; min-height: 140px; }
+.form-grid .form-fields { display: grid; gap: 1rem; }
+.form-status { font-weight: 600; margin-top: 0.5rem; }
+.form-status--success { color: var(--teal); font-size: 1.1rem; }
+.form-status--error { color: #a93325; }
+
+/* ---------- Social cards (contact page) ---------- */
+.social-card-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.social-card {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.social-card:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.social-card-icon { font-size: 1.6rem; }
+.social-card h3 { margin: 0.3em 0 0.15em; }
+.social-card p { margin: 0; color: var(--ink-soft); }
+.social-card--ig { border-left: 6px solid var(--psych-magenta); }
+.social-card--yt { border-left: 6px solid #a93325; }
+.social-card--fb { border-left: 6px solid var(--teal); }
 
 /* ---------- Footer ---------- */
 .site-footer {

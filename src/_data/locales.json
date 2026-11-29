@@ -96,7 +96,10 @@
       "gameTeaserLede": "Pět krátkých ukázek z našich vlastních nahrávek. Poznáš je všechny?",
       "playTheGame": "Zahrát si hru",
       "watchFullPerformance": "Podívat se na celé vystoupení",
-      "yourBest": "Tvé nejlepší skóre:"
+      "yourBest": "Tvé nejlepší skóre:",
+      "formSending": "Odesílám...",
+      "formSuccess": "Díky za zprávu! Ozveme se co nejdřív.",
+      "formError": "Něco se nepovedlo. Zkuste to prosím znovu, nebo nám napište přímo na Instagram."
     },
     "game": "/hra/"
   },
@@ -197,7 +200,10 @@
       "gameTeaserLede": "Five short clips from our own recordings. Can you name them all?",
       "playTheGame": "Play the quiz",
       "watchFullPerformance": "Watch the full performance",
-      "yourBest": "Your best score:"
+      "yourBest": "Your best score:",
+      "formSending": "Sending...",
+      "formSuccess": "Thanks for the message! We will get back to you soon.",
+      "formError": "Something went wrong. Please try again, or message us directly on Instagram."
     },
     "game": "/game/"
   }

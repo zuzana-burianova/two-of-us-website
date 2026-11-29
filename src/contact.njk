@@ -18,47 +18,52 @@ eleventyComputed:
 
 <section class="section section--tight">
   <div class="split">
-    <form class="form-grid" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="contact">
-      <p style="display:none;">
-        <label>Don't fill this out if you're human: <input name="bot-field"></label>
-      </p>
-      <div>
-        <label for="name">{{ t.formName }}</label>
-        <input type="text" id="name" name="name" required>
-      </div>
-      <div>
-        <label for="email">{{ t.formEmail }}</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-      <div>
-        <label for="message">{{ t.formMessage }}</label>
-        <textarea id="message" name="message" required></textarea>
-      </div>
-      <button class="btn btn--mustard" type="submit" style="justify-self:start;">{{ t.formSend }}</button>
-    </form>
+    <div id="contact-form-wrap">
+      <form class="form-grid" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+        data-sending-label="{{ t.formSending }}" data-success-label="{{ t.formSuccess }}" data-error-label="{{ t.formError }}" data-send-label="{{ t.formSend }}">
+        <input type="hidden" name="form-name" value="contact">
+        <div class="form-fields">
+          <p style="display:none;">
+            <label>Don't fill this out if you're human: <input name="bot-field"></label>
+          </p>
+          <div>
+            <label for="name">{{ t.formName }}</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div>
+            <label for="email">{{ t.formEmail }}</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div>
+            <label for="message">{{ t.formMessage }}</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn--mustard" type="submit" style="justify-self:start;">{{ t.formSend }}</button>
+        </div>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
+    </div>
     <div>
       <h2>{{ t.findUsElsewhere }}</h2>
-      <ul class="concert-list" style="border:none;">
-        <li class="concert-item" style="border-bottom:2px dashed rgba(27,24,19,0.2);">
-          <div class="concert-details">
-            <h3><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a></h3>
-            <p>{{ t.igDesc }}</p>
-          </div>
-        </li>
-        <li class="concert-item" style="border-bottom:2px dashed rgba(27,24,19,0.2);">
-          <div class="concert-details">
-            <h3><a href="{{ site.social.youtube }}" target="_blank" rel="noopener">YouTube</a></h3>
-            <p>{{ t.ytDesc }}</p>
-          </div>
-        </li>
-        <li class="concert-item">
-          <div class="concert-details">
-            <h3><a href="{{ site.social.facebook }}" target="_blank" rel="noopener">Facebook</a></h3>
-            <p>{{ t.fbDesc }}</p>
-          </div>
-        </li>
-      </ul>
+      <div class="social-card-grid">
+        <a class="social-card social-card--ig" href="{{ site.social.instagram }}" target="_blank" rel="noopener">
+          <span class="social-card-icon">📷</span>
+          <h3>Instagram</h3>
+          <p>{{ t.igDesc }}</p>
+        </a>
+        <a class="social-card social-card--yt" href="{{ site.social.youtube }}" target="_blank" rel="noopener">
+          <span class="social-card-icon">▶️</span>
+          <h3>YouTube</h3>
+          <p>{{ t.ytDesc }}</p>
+        </a>
+        <a class="social-card social-card--fb" href="{{ site.social.facebook }}" target="_blank" rel="noopener">
+          <span class="social-card-icon">👍</span>
+          <h3>Facebook</h3>
+          <p>{{ t.fbDesc }}</p>
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<script src="/assets/js/contact-form.js"></script>
