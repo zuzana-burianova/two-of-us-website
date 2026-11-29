@@ -3,14 +3,15 @@ layout: base.njk
 title: 404
 permalink: /404.html
 pageKey: home
-eleventyComputed:
-  locale: "{{ activeLocales[0] }}"
 ---
+{% set t = locale.t %}
 <div class="page-hero" style="text-align:center;">
-  {% for l in activeLocales %}
-  <p class="section-eyebrow">{{ l.t.notFoundEyebrow }}</p>
-  <h1>{{ l.t.notFoundTitle }}</h1>
-  <p class="lede" style="margin-inline:auto;">{{ l.t.notFoundLede }}</p>
-  <p style="margin-top:1rem;margin-bottom:3rem;"><a class="btn btn--mustard" href="{{ l.home }}">{{ l.flag }} {{ l.t.backHome }}</a></p>
-  {% endfor %}
+  <p class="not-found-icon" aria-hidden="true">🎸🤷</p>
+  <p class="section-eyebrow">{{ t.notFoundEyebrow }}</p>
+  <h1>{{ t.notFoundTitle }}</h1>
+  <p class="lede" style="margin-inline:auto;">{{ t.notFoundLede }}</p>
+  <div class="hero-actions" style="justify-content:center;margin-top:1.5rem;margin-bottom:3rem;">
+    <a class="btn btn--mustard" href="{{ locale.home }}">{{ t.backHome }}</a>
+    <a class="btn btn--outline" href="{{ locale.game }}">{{ t.navGame }}</a>
+  </div>
 </div>
