@@ -114,16 +114,18 @@
 
   function renderResults() {
     var score = state.score;
+    var total = questions.length;
+    var ratio = score / total;
     var message;
-    if (score === questions.length) message = t.gameResultPerfect;
-    else if (score >= 3) message = t.gameResultGood;
+    if (score === total) message = t.gameResultPerfect;
+    else if (ratio >= 0.6) message = t.gameResultGood;
     else if (score >= 1) message = t.gameResultOk;
     else message = t.gameResultLow;
 
     root.innerHTML =
       '<div class="game-card game-results">' +
       '<div class="game-confetti" aria-hidden="true">🎸🎉🎵✨🎶🎤</div>' +
-      "<h3>" + escapeHtml(t.gameResultPrefix) + " " + score + " " + escapeHtml(t.gameResultSuffix) + "</h3>" +
+      "<h3>" + escapeHtml(t.gameResultPrefix) + " " + score + " " + escapeHtml(t.gameOf) + " " + total + ".</h3>" +
       "<p>" + escapeHtml(message) + "</p>" +
       '<button class="btn btn--mustard game-again-btn" type="button">' + escapeHtml(t.gamePlayAgain) + "</button>" +
       "</div>";

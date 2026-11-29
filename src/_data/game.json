@@ -23,5 +23,35 @@
     "audio": "/assets/audio/clip-battle-of-evermore.mp3",
     "answer": "The Battle of Evermore",
     "options": ["The Battle of Evermore", "Stairway to Heaven", "Going to California", "Bron-Yr-Aur"]
+  },
+  {
+    "audio": "/assets/audio/clip-if-i-fell.mp3",
+    "answer": "If I Fell",
+    "options": ["If I Fell", "Something", "In My Life", "Blackbird"]
+  },
+  {
+    "audio": "/assets/audio/clip-wait.mp3",
+    "answer": "Wait",
+    "options": ["Wait", "Don't Bother Me", "Think for Yourself", "Run for Your Life"]
+  },
+  {
+    "audio": "/assets/audio/clip-in-spite-of-all-the-danger.mp3",
+    "answer": "In Spite of All the Danger",
+    "options": ["In Spite of All the Danger", "Two of Us", "I'll Be Back", "Words of Love"]
+  },
+  {
+    "audio": "/assets/audio/clip-ive-just-seen-a-face.mp3",
+    "answer": "I've Just Seen a Face",
+    "options": ["I've Just Seen a Face", "And Your Bird Can Sing", "Oh! Darling", "I'm a Loser"]
+  },
+  {
+    "audio": "/assets/audio/clip-norwegian-wood.mp3",
+    "answer": "Norwegian Wood",
+    "options": ["Norwegian Wood", "Girl", "You've Got to Hide Your Love Away", "Michelle"]
+  },
+  {
+    "audio": "/assets/audio/clip-its-no-use.mp3",
+    "answer": "It's No Use",
+    "options": ["It's No Use", "Lola", "Happy Together", "White Rabbit"]
   }
 ]
