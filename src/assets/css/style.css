@@ -356,6 +356,39 @@ img { max-width: 100%; display: block; }
 .member-card .member-body { padding: 1.5rem; }
 .member-card .role { color: var(--teal); font-weight: 600; }
 
+.member-duo {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.member-duo img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.member-duo-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
+}
+.member-card--flat {
+  background: var(--cream-deep);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.member-card--flat .role { color: var(--teal); font-weight: 600; }
+@media (max-width: 720px) {
+  .member-duo { grid-template-columns: 1fr; }
+  .member-duo img { min-height: 220px; }
+}
+
 /* ---------- Gallery ---------- */
 .gallery {
   display: grid;
@@ -392,6 +425,68 @@ img { max-width: 100%; display: block; }
   border: 0;
 }
 
+/* ---------- Music feature panel (sound-enabled video, Music page only) ---------- */
+.music-feature {
+  position: relative;
+  min-height: 56vh;
+  display: flex;
+  align-items: flex-end;
+  color: var(--cream);
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.music-feature-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+}
+.music-feature-bg video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.music-feature-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(27,24,19,0.25) 0%, rgba(27,24,19,0.5) 55%, rgba(27,24,19,0.9) 100%);
+}
+.music-feature-sound-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: rgba(27, 24, 19, 0.45);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.music-feature-sound-toggle:hover { background: rgba(27, 24, 19, 0.7); transform: scale(1.06); }
+.music-feature-content {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem 1.5rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+.music-feature-content h2 { color: #fff; margin-bottom: 0.3rem; }
+.music-feature-caption {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  max-width: 46ch;
+  color: var(--cream-deep);
+}
+
 /* ---------- Concerts ---------- */
 .concert-list { list-style: none; margin: 0; padding: 0; }
 .concert-item {
@@ -410,10 +505,20 @@ img { max-width: 100%; display: block; }
   min-width: 11rem;
   flex-shrink: 0;
 }
-.concert-details h3 { margin-bottom: 0.15em; }
+.concert-details h4 { margin-bottom: 0.15em; font-size: 1.2rem; }
 .concert-venue { font-weight: 600; color: var(--teal); }
 .concert-venue a { text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.15s ease; }
 .concert-venue a:hover { border-color: var(--teal); }
+.concert-year {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--coral);
+  margin: 2rem 0 0.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--coral);
+  display: inline-block;
+}
 .concert-empty {
   padding: 2.5rem;
   text-align: center;
@@ -540,6 +645,14 @@ img { max-width: 100%; display: block; }
   padding: 4rem 1.5rem 2rem;
   max-width: 1100px;
   margin: 0 auto;
+}
+.not-found-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  animation: emptyBob 3s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .not-found-icon { animation: none; }
 }
 
 /* ---------- Name That Tune game ---------- */

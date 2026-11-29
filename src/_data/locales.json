@@ -97,6 +97,11 @@
       "playTheGame": "Zahrát si hru",
       "watchFullPerformance": "Podívat se na celé vystoupení",
       "yourBest": "Tvé nejlepší skóre:",
+      "watchUsLiveEyebrow": "Živě na pódiu",
+      "watchUsLiveTitle": "Podívejte se na nás naživo",
+      "watchUsLiveCaption": "Momentky z několika našich koncertů - zapněte zvuk a poslechněte si nás.",
+      "soundOn": "Zapnout zvuk",
+      "soundOff": "Vypnout zvuk",
       "formSending": "Odesílám...",
       "formSuccess": "Díky za zprávu! Ozveme se co nejdřív.",
       "formError": "Něco se nepovedlo. Zkuste to prosím znovu, nebo nám napište přímo na Instagram."
@@ -201,6 +206,11 @@
       "playTheGame": "Play the quiz",
       "watchFullPerformance": "Watch the full performance",
       "yourBest": "Your best score:",
+      "watchUsLiveEyebrow": "Live on stage",
+      "watchUsLiveTitle": "Watch us live",
+      "watchUsLiveCaption": "Moments from a few of our shows - turn the sound on to hear us play.",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off",
       "formSending": "Sending...",
       "formSuccess": "Thanks for the message! We will get back to you soon.",
       "formError": "Something went wrong. Please try again, or message us directly on Instagram."

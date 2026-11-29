@@ -16,6 +16,24 @@ eleventyComputed:
   <p class="lede">{{ t.musicLede }}</p>
 </div>
 
+<section class="music-feature">
+  <div class="music-feature-bg">
+    <video id="music-feature-video" autoplay muted loop playsinline aria-hidden="true" poster="/assets/images/music-feature-poster.jpg">
+      <source src="/assets/video/music-feature.webm" type="video/webm">
+      <source src="/assets/video/music-feature.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button type="button" id="music-feature-sound-toggle" class="music-feature-sound-toggle" data-sound-on-label="{{ t.soundOn }}" data-sound-off-label="{{ t.soundOff }}" aria-label="{{ t.soundOn }}">
+    <span class="music-feature-sound-icon">🔇</span>
+  </button>
+  <div class="music-feature-content">
+    <p class="section-eyebrow" style="color:#f3c77a;">{{ t.watchUsLiveEyebrow }}</p>
+    <h2>{{ t.watchUsLiveTitle }}</h2>
+    <p class="music-feature-caption">{{ t.watchUsLiveCaption }}</p>
+  </div>
+</section>
+<script src="/assets/js/music-feature-video.js"></script>
+
 <section class="section section--tight">
   <h2>{{ t.videosHeading }}</h2>
   <div class="video-grid">
