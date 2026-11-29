@@ -64,12 +64,9 @@ eleventyComputed:
   <p class="section-eyebrow">{{ t.whatWePlay }}</p>
   <h2>{{ t.repertoireTitle }}</h2>
   <p class="lede">{{ t.repertoireLede }}</p>
-  <div class="grid grid--3">
+  <div class="repertoire-cloud">
     {% for r in repertoire.items %}
-    <div class="card" style="padding:1.1rem 1.5rem;">
-      <strong>{{ r.artist }}</strong>
-      <span style="color:var(--teal);"> &middot; {{ r.count }} {{ r.count | songLabel(locale.code) }}</span>
-    </div>
+    <span class="cloud-tag cloud-tag--{{ loop.index0 % 5 }}" style="font-size:{{ r.count | cloudSize(repertoire.items[0].count) }}rem;">{{ r.artist }} <small>{{ r.count }}</small></span>
     {% endfor %}
   </div>
 </section>

@@ -33,7 +33,7 @@ eleventyComputed:
     {% endfor %}
   </ul>
   {% else %}
-  <p class="concert-empty">{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
+  <p class="concert-empty"><span class="concert-empty-icon" aria-hidden="true">🎸</span>{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
   {% endif %}
 </section>
 

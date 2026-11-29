@@ -46,6 +46,13 @@ module.exports = function (eleventyConfig) {
     return locales.find((l) => l.code !== currentCode);
   });
 
+  eleventyConfig.addFilter("cloudSize", (count, maxCount) => {
+    const minRem = 1.0;
+    const maxRem = 2.75;
+    const ratio = Math.sqrt(count / maxCount);
+    return (minRem + (maxRem - minRem) * ratio).toFixed(2);
+  });
+
   eleventyConfig.addFilter("songLabel", (count, localeCode) => {
     if (localeCode === "cs") {
       if (count === 1) return "píseň";

@@ -84,7 +84,9 @@
       '<span class="game-score-badge">' + escapeHtml(t.gameScore) + ": " + state.score + "</span>" +
       "</div>" +
       '<button class="game-play-btn" type="button" aria-label="' + escapeHtml(t.gamePlay) + '">' +
-      '<span class="game-play-icon">&#9658;</span> ' + escapeHtml(t.gamePlay) +
+      '<span class="game-play-icon">&#9658;</span>' +
+      '<span class="game-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      ' <span class="game-play-label">' + escapeHtml(t.gamePlay) + "</span>" +
       "</button>" +
       '<audio id="game-audio" src="' + q.audio + '" preload="auto"></audio>' +
       '<div class="game-options">' +
@@ -96,10 +98,14 @@
       "</div>";
 
     var audio = document.getElementById("game-audio");
-    root.querySelector(".game-play-btn").addEventListener("click", function () {
+    var playBtn = root.querySelector(".game-play-btn");
+    playBtn.addEventListener("click", function () {
       audio.currentTime = 0;
       audio.play();
     });
+    audio.addEventListener("play", function () { playBtn.classList.add("is-playing"); });
+    audio.addEventListener("pause", function () { playBtn.classList.remove("is-playing"); });
+    audio.addEventListener("ended", function () { playBtn.classList.remove("is-playing"); });
     root.querySelectorAll(".game-option").forEach(function (btn) {
       btn.addEventListener("click", function () {
         handleAnswer(btn, q.answer);

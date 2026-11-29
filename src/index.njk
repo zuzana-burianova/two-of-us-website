@@ -26,7 +26,11 @@ eleventyComputed:
       <a class="btn btn--outline" style="color:#fff;border-color:#fff;" href="{{ locale.music }}">{{ t.watchListen }}</a>
     </div>
   </div>
+  <a href="#main-content-start" class="scroll-cue" aria-label="Scroll down">
+    <span></span>
+  </a>
 </section>
+<span id="main-content-start"></span>
 <script src="/assets/js/hero-video.js"></script>
 <section class="section">
   <div class="split">
@@ -64,7 +68,7 @@ eleventyComputed:
   <p class="section-eyebrow">{{ t.dontMissIt }}</p>
   <h2>{{ t.nextUp }}</h2>
   <div id="next-concert-slot" data-lang="{{ locale.code }}" data-locale="{{ locale.intlLocale }}" data-upcoming-label="{{ t.upcomingBadge }}">
-    <p class="concert-empty">{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
+    <p class="concert-empty"><span class="concert-empty-icon" aria-hidden="true">🎸</span>{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
   </div>
   <p style="margin-top:1.5rem;"><a class="btn btn--outline" href="{{ locale.concerts }}">{{ t.seeFullHistory }}</a></p>
 </section>
