@@ -1,4 +1,8 @@
 (function () {
+  function mapUrl(address) {
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address);
+  }
+
   function fmtDate(iso, intlLocale) {
     var d = new Date(iso);
     return d.toLocaleDateString(intlLocale || "en-GB", {
@@ -39,7 +43,7 @@
           '<div class="card">' +
           '<p class="concert-date">' + fmtDate(c.date, intlLocale) + '</p>' +
           '<h3>' + title + '<span class="badge-upcoming">' + upcomingLabel + '</span></h3>' +
-          (c.venue ? '<p class="concert-venue">' + c.venue + (c.address ? " — " + c.address : "") + '</p>' : '') +
+          (c.venue ? '<p class="concert-venue">' + (c.address ? '<a href="' + mapUrl(c.venue + ", " + c.address) + '" target="_blank" rel="noopener">' + c.venue + " — " + c.address + "</a>" : c.venue) + '</p>' : '') +
           (blurb ? '<p>' + blurb + '</p>' : '') +
           '</div>';
       }

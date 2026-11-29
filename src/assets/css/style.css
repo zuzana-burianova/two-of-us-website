@@ -383,6 +383,8 @@ img { max-width: 100%; display: block; }
 }
 .concert-details h3 { margin-bottom: 0.15em; }
 .concert-venue { font-weight: 600; color: var(--teal); }
+.concert-venue a { text-decoration: none; border-bottom: 2px solid transparent; transition: border-color 0.15s ease; }
+.concert-venue a:hover { border-color: var(--teal); }
 .concert-empty {
   padding: 2.5rem;
   text-align: center;
@@ -481,6 +483,20 @@ img { max-width: 100%; display: block; }
   box-shadow: var(--shadow);
 }
 .game-intro { padding: 3.5rem 2rem; }
+.game-best-score {
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 1.5rem;
+}
+.watch-full-link {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  font-weight: 600;
+  color: var(--psych-magenta);
+  text-decoration: none;
+  border-bottom: 2px solid var(--psych-magenta);
+}
+.watch-full-link:hover { opacity: 0.75; }
 .game-progress {
   display: flex;
   justify-content: space-between;
@@ -568,4 +584,78 @@ img { max-width: 100%; display: block; }
     top: 105vh;
     transform: translateX(var(--drift, 0px)) rotate(var(--spin, 360deg));
   }
+}
+
+/* ---------- Homepage quiz teaser ---------- */
+.quiz-teaser {
+  text-align: center;
+  background: linear-gradient(135deg, var(--psych-purple), var(--psych-magenta)) !important;
+  color: #fff;
+}
+.quiz-teaser h2 { color: #fff; }
+.quiz-teaser-btn {
+  animation: teaserPulse 2.4s ease-in-out infinite;
+}
+@keyframes teaserPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-teaser-btn { animation: none; }
+}
+
+/* ---------- Photo lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(27, 24, 19, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox[hidden] { display: none; }
+.lightbox-img {
+  max-width: 88vw;
+  max-height: 86vh;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+.lightbox-close:hover,
+.lightbox-nav:hover { background: rgba(255, 255, 255, 0.25); }
+.lightbox-close {
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  font-size: 1.2rem;
+}
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+@media (max-width: 600px) {
+  .lightbox-nav { width: 40px; height: 40px; font-size: 1rem; }
+  .lightbox-prev { left: 0.5rem; }
+  .lightbox-next { right: 0.5rem; }
+  .lightbox-close { top: 0.75rem; right: 0.75rem; }
 }

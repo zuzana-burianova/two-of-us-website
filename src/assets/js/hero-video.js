@@ -2,12 +2,12 @@
   var video = document.getElementById("hero-video");
   if (!video) return;
 
-  // The hero background loop is built from 20 distinct 5-second segments
+  // The hero background loop is built from 22 distinct 5-second segments
   // concatenated together. Start playback at a random segment on each page
   // load so repeat visitors don't always see the same opening shot. Once the
   // video reaches its natural end it loops back to true position 0 and plays
   // straight through, which is expected and fine.
-  var SEGMENT_COUNT = 20;
+  var SEGMENT_COUNT = 22;
   var SEGMENT_LENGTH = 5;
 
   function randomizeStart() {

@@ -27,6 +27,11 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString());
 
+  eleventyConfig.addFilter("mapUrl", (venue, address) => {
+    const query = address ? `${venue}, ${address}` : venue;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  });
+
   eleventyConfig.addFilter("dateDisplay", (isoDate, intlLocale) => {
     const d = new Date(isoDate);
     return d.toLocaleDateString(intlLocale || "en-GB", {

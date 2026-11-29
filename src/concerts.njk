@@ -25,7 +25,7 @@ eleventyComputed:
       <p class="concert-date">{{ item.data.date | dateDisplay(locale.intlLocale) }}</p>
       <div class="concert-details">
         <h3>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}<span class="badge-upcoming">{{ t.upcomingBadge }}</span></h3>
-        {% if item.data.venue %}<p class="concert-venue">{{ item.data.venue }}{% if item.data.address %} — {{ item.data.address }}{% endif %}</p>{% endif %}
+        {% if item.data.venue %}<p class="concert-venue">{% if item.data.address %}<a href="{{ item.data.venue | mapUrl(item.data.address) }}" target="_blank" rel="noopener">{{ item.data.venue }} — {{ item.data.address }}</a>{% else %}{{ item.data.venue }}{% endif %}</p>{% endif %}
         {% if item.data.blurb %}<p>{% if locale.code == 'cs' %}{{ item.data.blurbCs }}{% else %}{{ item.data.blurb }}{% endif %}</p>{% endif %}
         {% if item.data.ticketUrl %}<a class="btn btn--mustard" href="{{ item.data.ticketUrl }}" target="_blank" rel="noopener">{{ t.ticketsInfo }}</a>{% endif %}
       </div>
@@ -45,7 +45,7 @@ eleventyComputed:
       <p class="concert-date">{{ item.data.date | dateDisplay(locale.intlLocale) }}</p>
       <div class="concert-details">
         <h3>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}</h3>
-        {% if item.data.venue %}<p class="concert-venue">{{ item.data.venue }}{% if item.data.address %} — {{ item.data.address }}{% endif %}</p>{% endif %}
+        {% if item.data.venue %}<p class="concert-venue">{% if item.data.address %}<a href="{{ item.data.venue | mapUrl(item.data.address) }}" target="_blank" rel="noopener">{{ item.data.venue }} — {{ item.data.address }}</a>{% else %}{{ item.data.venue }}{% endif %}</p>{% endif %}
         {% if item.data.blurb %}<p>{% if locale.code == 'cs' %}{{ item.data.blurbCs }}{% else %}{{ item.data.blurb }}{% endif %}</p>{% endif %}
       </div>
     </li>

@@ -2,56 +2,67 @@
   {
     "audio": "/assets/audio/clip-nowhere-man.mp3",
     "answer": "Nowhere Man",
-    "options": ["Nowhere Man", "Michelle", "Help!", "Lola"]
+    "options": ["Nowhere Man", "Michelle", "Help!", "Lola"],
+    "youtubeId": "oLgIdm_bRM0"
   },
   {
     "audio": "/assets/audio/clip-homeward-bound.mp3",
     "answer": "Homeward Bound",
-    "options": ["Homeward Bound", "Mrs. Robinson", "Scarborough Fair", "Big Yellow Taxi"]
+    "options": ["Homeward Bound", "Mrs. Robinson", "Scarborough Fair", "Big Yellow Taxi"],
+    "youtubeId": "H11rNbH_-d8"
   },
   {
     "audio": "/assets/audio/clip-all-i-have-to-do-is-dream.mp3",
     "answer": "All I Have to Do Is Dream",
-    "options": ["All I Have to Do Is Dream", "Love Hurts", "Happy Together", "Somethin' Stupid"]
+    "options": ["All I Have to Do Is Dream", "Love Hurts", "Happy Together", "Somethin' Stupid"],
+    "youtubeId": "lHxrs3vrXok"
   },
   {
     "audio": "/assets/audio/clip-white-rabbit.mp3",
     "answer": "White Rabbit",
-    "options": ["White Rabbit", "Somebody to Love", "Going to California", "Stairway to Heaven"]
+    "options": ["White Rabbit", "Somebody to Love", "Going to California", "Stairway to Heaven"],
+    "youtubeId": "tm73R9I6pTo"
   },
   {
     "audio": "/assets/audio/clip-battle-of-evermore.mp3",
     "answer": "The Battle of Evermore",
-    "options": ["The Battle of Evermore", "Stairway to Heaven", "Going to California", "Bron-Yr-Aur"]
+    "options": ["The Battle of Evermore", "Stairway to Heaven", "Going to California", "Bron-Yr-Aur"],
+    "youtubeId": "SPKqnAW4nK8"
   },
   {
     "audio": "/assets/audio/clip-if-i-fell.mp3",
     "answer": "If I Fell",
-    "options": ["If I Fell", "Something", "In My Life", "Blackbird"]
+    "options": ["If I Fell", "Something", "In My Life", "Blackbird"],
+    "youtubeId": "z9MmU_XOVUM"
   },
   {
     "audio": "/assets/audio/clip-wait.mp3",
     "answer": "Wait",
-    "options": ["Wait", "Don't Bother Me", "Think for Yourself", "Run for Your Life"]
+    "options": ["Wait", "Don't Bother Me", "Think for Yourself", "Run for Your Life"],
+    "youtubeId": "-BTmidWZ3u4"
   },
   {
     "audio": "/assets/audio/clip-in-spite-of-all-the-danger.mp3",
     "answer": "In Spite of All the Danger",
-    "options": ["In Spite of All the Danger", "Two of Us", "I'll Be Back", "Words of Love"]
+    "options": ["In Spite of All the Danger", "Two of Us", "I'll Be Back", "Words of Love"],
+    "youtubeId": "3FkUvVINXxE"
   },
   {
     "audio": "/assets/audio/clip-ive-just-seen-a-face.mp3",
     "answer": "I've Just Seen a Face",
-    "options": ["I've Just Seen a Face", "And Your Bird Can Sing", "Oh! Darling", "I'm a Loser"]
+    "options": ["I've Just Seen a Face", "And Your Bird Can Sing", "Oh! Darling", "I'm a Loser"],
+    "youtubeId": "PRZkcU3Yeqc"
   },
   {
     "audio": "/assets/audio/clip-norwegian-wood.mp3",
     "answer": "Norwegian Wood",
-    "options": ["Norwegian Wood", "Girl", "You've Got to Hide Your Love Away", "Michelle"]
+    "options": ["Norwegian Wood", "Girl", "You've Got to Hide Your Love Away", "Michelle"],
+    "youtubeId": "JStgLjym0Gw"
   },
   {
     "audio": "/assets/audio/clip-its-no-use.mp3",
     "answer": "It's No Use",
-    "options": ["It's No Use", "Lola", "Happy Together", "White Rabbit"]
+    "options": ["It's No Use", "Lola", "Happy Together", "White Rabbit"],
+    "youtubeId": "ED7kTkZoI6A"
   }
 ]

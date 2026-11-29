@@ -9,8 +9,18 @@
     "facebook": "https://www.facebook.com/two.of.us.prague"
   },
   "videos": [
-    { "youtubeId": "H11rNbH_-d8" },
-    { "youtubeId": "oLgIdm_bRM0" },
+    { "youtubeId": "z9MmU_XOVUM" },
+    { "youtubeId": "-BTmidWZ3u4" },
+    { "youtubeId": "JStgLjym0Gw" }
+  ],
+  "videosFull": [
+    { "youtubeId": "z9MmU_XOVUM" },
+    { "youtubeId": "-BTmidWZ3u4" },
+    { "youtubeId": "JStgLjym0Gw" },
+    { "youtubeId": "3FkUvVINXxE" },
+    { "youtubeId": "tm73R9I6pTo" },
+    { "youtubeId": "ED7kTkZoI6A" },
+    { "youtubeId": "PRZkcU3Yeqc" },
     { "youtubeId": "SPKqnAW4nK8" }
   ],
   "gallery": [

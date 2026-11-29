@@ -23,6 +23,28 @@
     answered: false,
   };
 
+  var BEST_SCORE_KEY = "twoOfUsQuizBest";
+
+  function getBestScore() {
+    try {
+      var v = parseInt(localStorage.getItem(BEST_SCORE_KEY), 10);
+      return isNaN(v) ? null : v;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveBestScore(score, total) {
+    try {
+      var best = getBestScore();
+      if (best === null || score > best) {
+        localStorage.setItem(BEST_SCORE_KEY, String(score));
+      }
+    } catch (e) {
+      /* localStorage unavailable (private browsing etc.) — skip silently */
+    }
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -30,8 +52,13 @@
   }
 
   function renderIntro() {
+    var best = getBestScore();
+    var bestLine = best !== null
+      ? '<p class="game-best-score">' + escapeHtml(t.yourBest) + " " + best + " " + escapeHtml(t.gameOf) + " " + ROUND_SIZE + "</p>"
+      : "";
     root.innerHTML =
       '<div class="game-card game-intro">' +
+      bestLine +
       '<button class="btn btn--mustard game-start-btn" type="button">' + escapeHtml(t.gameStart) + "</button>" +
       "</div>";
     root.querySelector(".game-start-btn").addEventListener("click", startGame);
@@ -98,10 +125,16 @@
 
     var feedback = root.querySelector(".game-feedback");
     var isLast = state.index === state.order.length - 1;
+    var qIndex = state.order[state.index];
+    var currentQ = questions[qIndex];
+    var watchLink = currentQ.youtubeId
+      ? '<p><a class="watch-full-link" href="https://www.youtube.com/watch?v=' + encodeURIComponent(currentQ.youtubeId) + '" target="_blank" rel="noopener">' + escapeHtml(t.watchFullPerformance) + " &#8599;</a></p>"
+      : "";
     feedback.innerHTML =
       '<p class="' + (isCorrect ? "game-feedback-correct" : "game-feedback-incorrect") + '">' +
       (isCorrect ? escapeHtml(t.gameCorrect) : escapeHtml(t.gameIncorrect) + " " + escapeHtml(t.gameCorrectWas) + ": " + escapeHtml(correctAnswer)) +
       "</p>" +
+      watchLink +
       '<button class="btn btn--mustard game-next-btn" type="button">' + escapeHtml(isLast ? t.gameFinished : t.gameNext) + "</button>";
 
     feedback.querySelector(".game-next-btn").addEventListener("click", function () {
@@ -117,6 +150,7 @@
   function renderResults() {
     var score = state.score;
     var total = state.order.length;
+    saveBestScore(score, total);
     var ratio = score / total;
     var message;
     if (score === total) message = t.gameResultPerfect;

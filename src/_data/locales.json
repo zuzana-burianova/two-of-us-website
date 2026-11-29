@@ -90,7 +90,13 @@
       "gameResultGood": "Pěkné ucho! Pár koncertů navíc a budeš expert. 🎸",
       "gameResultOk": "Slušný začátek. Čas pustit si nás znovu na YouTube. 🎧",
       "gameResultLow": "No, aspoň si teď tu hudbu pustíš podruhé. 😄",
-      "gamePlayAgain": "Hrát znovu"
+      "gamePlayAgain": "Hrát znovu",
+      "gameTeaserEyebrow": "Otestuj se",
+      "gameTeaserTitle": "Myslíš, že znáš naši hudbu?",
+      "gameTeaserLede": "Pět krátkých ukázek z našich vlastních nahrávek. Poznáš je všechny?",
+      "playTheGame": "Zahrát si hru",
+      "watchFullPerformance": "Podívat se na celé vystoupení",
+      "yourBest": "Tvé nejlepší skóre:"
     },
     "game": "/hra/"
   },
@@ -185,7 +191,13 @@
       "gameResultGood": "Good ear! A few more concerts and you'll be an expert. 🎸",
       "gameResultOk": "Decent start. Might be time to replay us on YouTube. 🎧",
       "gameResultLow": "Well, now you've got an excuse to listen again. 😄",
-      "gamePlayAgain": "Play again"
+      "gamePlayAgain": "Play again",
+      "gameTeaserEyebrow": "Test yourself",
+      "gameTeaserTitle": "Think you know our music?",
+      "gameTeaserLede": "Five short clips from our own recordings. Can you name them all?",
+      "playTheGame": "Play the quiz",
+      "watchFullPerformance": "Watch the full performance",
+      "yourBest": "Your best score:"
     },
     "game": "/game/"
   }
