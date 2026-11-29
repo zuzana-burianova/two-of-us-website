@@ -1,0 +1,45 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ locale.music }}"
+pageKey: music
+eleventyComputed:
+  title: "{{ locale.t.musicPhotos }}"
+---
+{% set t = locale.t %}
+<div class="page-hero">
+  <p class="section-eyebrow">{{ t.soundVision }}</p>
+  <h1>{{ t.musicPhotos }}</h1>
+  <p class="lede">{{ t.musicLede }}</p>
+</div>
+
+<section class="section section--tight">
+  <h2>{{ t.videosHeading }}</h2>
+  <div class="video-grid">
+    {% for video in site.videos %}
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtubeId }}" title="Two of Us video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:2rem;">
+    <a class="btn btn--mustard" href="{{ site.social.youtube }}" target="_blank" rel="noopener">{{ t.watchMoreYoutube }}</a>
+  </p>
+</section>
+
+<section class="section section--tight">
+  <h2>{{ t.photosHeading }}</h2>
+  <div class="gallery">
+    {% for img in site.gallery %}
+    <a href="{{ img.src }}" target="_blank" rel="noopener">
+      <img src="{{ img.src }}" alt="{{ img.alt[locale.code] }}" loading="lazy">
+    </a>
+    {% endfor %}
+  </div>
+  <p style="margin-top:2rem;">
+    <a class="btn btn--outline" href="{{ site.social.instagram }}" target="_blank" rel="noopener">{{ t.moreInstagram }}</a>
+  </p>
+</section>

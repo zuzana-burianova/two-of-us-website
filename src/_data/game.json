@@ -1,0 +1,27 @@
+[
+  {
+    "audio": "/assets/audio/clip-nowhere-man.mp3",
+    "answer": "Nowhere Man",
+    "options": ["Nowhere Man", "Michelle", "Help!", "Lola"]
+  },
+  {
+    "audio": "/assets/audio/clip-homeward-bound.mp3",
+    "answer": "Homeward Bound",
+    "options": ["Homeward Bound", "Mrs. Robinson", "Scarborough Fair", "Big Yellow Taxi"]
+  },
+  {
+    "audio": "/assets/audio/clip-all-i-have-to-do-is-dream.mp3",
+    "answer": "All I Have to Do Is Dream",
+    "options": ["All I Have to Do Is Dream", "Love Hurts", "Happy Together", "Somethin' Stupid"]
+  },
+  {
+    "audio": "/assets/audio/clip-white-rabbit.mp3",
+    "answer": "White Rabbit",
+    "options": ["White Rabbit", "Somebody to Love", "Going to California", "Stairway to Heaven"]
+  },
+  {
+    "audio": "/assets/audio/clip-battle-of-evermore.mp3",
+    "answer": "The Battle of Evermore",
+    "options": ["The Battle of Evermore", "Stairway to Heaven", "Going to California", "Bron-Yr-Aur"]
+  }
+]

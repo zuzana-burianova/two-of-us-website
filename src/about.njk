@@ -1,0 +1,83 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ locale.about }}"
+pageKey: about
+eleventyComputed:
+  title: "{{ locale.t.aboutTitle }}"
+---
+{% set t = locale.t %}{% set s = site[locale.code] %}
+<div class="page-hero">
+  <p class="section-eyebrow">{{ t.storySoFar }}</p>
+  <h1>{{ t.aboutTitle }}</h1>
+  <p class="lede">{{ s.intro }}</p>
+</div>
+
+<section class="section section--tight">
+  <div class="split">
+    <div>
+      <p>{{ s.originStory }}</p>
+      <p>{{ s.instrumentsNote }}</p>
+      <p>{{ s.gigNote }}</p>
+    </div>
+    <img src="/assets/images/lennon-wall.jpg" alt="Tomáš and Zuzana at Prague's Lennon Wall">
+  </div>
+</section>
+
+<section class="section section--tight">
+  <p class="section-eyebrow">{{ t.meetTheBand }}</p>
+  <h2>{{ t.twoPeople }}</h2>
+  <div class="grid grid--2">
+    <div class="member-card">
+      <img src="/assets/images/members-couch.jpg" alt="Tomáš and Zuzana">
+      <div class="member-body">
+        <h3>{{ s.members[0].name }}</h3>
+        <p class="role">{{ s.members[0].role }}</p>
+      </div>
+    </div>
+    <div class="member-card">
+      <img src="/assets/images/studio.jpg" alt="Recording vocals in the studio">
+      <div class="member-body">
+        <h3>{{ s.members[1].name }}</h3>
+        <p class="role">{{ s.members[1].role }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <p class="section-eyebrow">{{ t.worthKnowing }}</p>
+  <div class="grid grid--2">
+    {% for fact in s.facts %}
+    <div class="card">
+      <h3>{{ fact.title }}</h3>
+      <p>{{ fact.text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <p class="section-eyebrow">{{ t.whatWePlay }}</p>
+  <h2>{{ t.repertoireTitle }}</h2>
+  <p class="lede">{{ t.repertoireLede }}</p>
+  <div class="grid grid--3">
+    {% for r in repertoire.items %}
+    <div class="card" style="padding:1.1rem 1.5rem;">
+      <strong>{{ r.artist }}</strong>
+      <span style="color:var(--teal);"> &middot; {{ r.count }} {{ r.count | songLabel(locale.code) }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="card" style="text-align:center;">
+    <h2>{{ t.wantUs }}</h2>
+    <p class="lede" style="margin-inline:auto;">{{ t.wantUsLede }}</p>
+    <a class="btn btn--mustard" href="{{ locale.contact }}">{{ t.getInTouch }}</a>
+  </div>
+</section>

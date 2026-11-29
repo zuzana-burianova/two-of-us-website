@@ -1,0 +1,55 @@
+{
+  "name": "Two of Us",
+  "url": "https://two-of-us-prague.example",
+  "foundingDate": "2024-09-12",
+  "genre": "Sixties / Classic Rock Covers",
+  "social": {
+    "instagram": "https://www.instagram.com/two_of_us_prague",
+    "youtube": "https://youtube.com/@two-of-us-prague",
+    "facebook": "https://www.facebook.com/two.of.us.prague"
+  },
+  "videos": [
+    { "youtubeId": "H11rNbH_-d8" },
+    { "youtubeId": "oLgIdm_bRM0" },
+    { "youtubeId": "SPKqnAW4nK8" }
+  ],
+  "gallery": [
+    { "src": "/assets/images/hero-stage.jpg", "alt": { "en": "Two of Us performing live under coloured stage lights", "cs": "Two of Us hrají naživo v barevně nasvíceném klubu" } },
+    { "src": "/assets/images/live-vertical.jpg", "alt": { "en": "Close-up of Two of Us performing", "cs": "Detailní záběr z koncertu Two of Us" } },
+    { "src": "/assets/images/bw-stage.jpg", "alt": { "en": "Black and white photo of Two of Us singing together", "cs": "Černobílá fotka Two of Us při společném zpěvu" } },
+    { "src": "/assets/images/lennon-wall.jpg", "alt": { "en": "Tomáš and Zuzana at Prague's Lennon Wall", "cs": "Tomáš a Zuzana u pražské Lennonovy zdi" } },
+    { "src": "/assets/images/studio.jpg", "alt": { "en": "Recording vocals in the studio", "cs": "Nahrávání zpěvu ve studiu" } },
+    { "src": "/assets/images/outdoor-jam.jpg", "alt": { "en": "Outdoor instrument setup before a park jam session", "cs": "Nástroje nachystané na hraní v parku" } },
+    { "src": "/assets/images/stage-duo-mirror.jpg", "alt": { "en": "Tomáš and Zuzana performing on a small stage with colourful lights", "cs": "Tomáš a Zuzana hrají na malém pódiu v barevném nasvícení" } }
+  ],
+  "en": {
+    "tagline": "Sixties songs, proper harmonies, and a logo spray-painted on Prague's Lennon Wall.",
+    "intro": "Two of Us are a Prague duo with a serious weakness for the 1960s: The Beatles most of all, but also Simon & Garfunkel, the Everly Brothers, Led Zeppelin, Yes, the Hollies, and anyone else who knew how to build a proper harmony.",
+    "originStory": "The band started on a freezing night in September 2024, when the two of them climbed a ladder to the Lennon Wall at 2am and spray-painted their logo onto it, singing \"Two of Us\" quietly to themselves once it was done. It was raining, then snowing, then icing over, and nobody fell off the ladder, which still feels like the real achievement.",
+    "instrumentsNote": "Between them they play guitars, bass, mandolin, flute, and tambourine, switching from acoustic to electric depending on the room. They bring their own sound system too, if a venue doesn't have one.",
+    "gigNote": "Since that first gig, they've played bars, galleries, birthday parties, and the occasional park jam session around Prague, usually alongside friends from the local sixties scene: The Fab Sounds, Pražský Výtěr, and duo Dominik & Anna among them.",
+    "members": [
+      { "name": "Tomáš", "role": "Vocals, guitar, electric guitar, mandolin" },
+      { "name": "Zuzana", "role": "Vocals, guitar, bass, flute, mandolin, tambourine" }
+    ],
+    "facts": [
+      { "title": "A decade of Beatles practice", "text": "Tomáš has also spent over ten years singing in Professor, a Lennon/Beatles revival band. Two of Us is the two-person, slightly gentler version." },
+      { "title": "Every 8th of December", "text": "They join a crowd of fellow Beatles fanatics at the Lennon Wall to mark John Lennon's death anniversary, a tradition that somehow always ends in singing until three in the morning." }
+    ]
+  },
+  "cs": {
+    "tagline": "Hity šedesátek, pořádné vícehlasy a logo nastříkané na Lennonově zdi.",
+    "intro": "Two of Us je pražské duo se slabostí pro hudbu 60. let: především Beatles, ale taky Simon & Garfunkel, Everly Brothers, Led Zeppelin, Yes, Hollies a další, kteří uměli postavit pořádný vícehlas.",
+    "originStory": "Kapela vznikla jedné mrazivé noci v září 2024, kdy ve dvě ráno vylezli po žebříku k Lennonově zdi, nastříkali na ni své logo a potichu si pod ním zazpívali Two of Us. Pršelo, pak sněžilo, pak mrzlo, a nikdo z žebříku nespadl, což dodnes považují za svůj největší úspěch té noci.",
+    "instrumentsNote": "Dohromady hrají na kytary, baskytaru, mandolínu, flétnu a tamburínu, podle místa akusticky nebo elektricky. Pokud to prostor vyžaduje, přivezou si i vlastní ozvučení.",
+    "gigNote": "Od svého prvního koncertu hráli v barech, galeriích, na narozeninových oslavách i na leckteré pařezové akci v parku, většinou po boku přátel z pražské šedesátkové scény: The Fab Sounds, Pražský Výtěr nebo dua Dominik & Anna.",
+    "members": [
+      { "name": "Tomáš", "role": "Zpěv, kytara, elektrická kytara, mandolína" },
+      { "name": "Zuzana", "role": "Zpěv, kytara, baskytara, flétna, mandolína, tamburína" }
+    ],
+    "facts": [
+      { "title": "Deset let praxe na Beatles", "text": "Tomáš přes deset let zpívá v kapele Professor, revivalu Johna Lennona a Beatles. Two of Us je taková jemnější, dvoučlenná verze." },
+      { "title": "Každého 8. prosince", "text": "Scházejí se s dalšími beatlemaniaky u Lennonovy zdi na výročí Johnova úmrtí, tradice, která obvykle končí zpěvem někdy kolem třetí ráno." }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ locale.home }}"
+pageKey: home
+eleventyComputed:
+  title: "{{ locale.t.whoWeAre }}"
+---
+{% set t = locale.t %}{% set s = site[locale.code] %}
+<section class="hero">
+  <div class="hero-bg">
+    <video id="hero-video" autoplay muted loop playsinline aria-hidden="true" poster="/assets/images/hero-poster.jpg">
+      <source src="/assets/video/hero-loop.webm" type="video/webm">
+      <source src="/assets/video/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <button type="button" id="hero-sound-toggle" class="hero-sound-toggle" data-sound-on-label="{{ t.soundOn }}" data-sound-off-label="{{ t.soundOff }}" aria-label="{{ t.soundOn }}">
+    <span class="hero-sound-icon">🔇</span>
+  </button>
+  <div class="hero-content">
+    <p class="section-eyebrow" style="color:#f3c77a;">{{ t.sinceLocation }}</p>
+    <h1>{{ site.name }}</h1>
+    <p class="tagline">{{ s.tagline }}</p>
+    <div class="hero-actions">
+      <a class="btn btn--mustard" href="{{ locale.concerts }}">{{ t.seeUpcoming }}</a>
+      <a class="btn btn--outline" style="color:#fff;border-color:#fff;" href="{{ locale.music }}">{{ t.watchListen }}</a>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/hero-video.js"></script>
+
+<section class="section">
+  <div class="split">
+    <div>
+      <p class="section-eyebrow">{{ t.whoWeAre }}</p>
+      <h2>{{ s.intro }}</h2>
+      <p class="lede">{{ s.originStory }}</p>
+      <a class="btn btn--outline" href="{{ locale.about }}">{{ t.readMore }}</a>
+    </div>
+    <img src="/assets/images/stage-duo-mirror.jpg" alt="Tomáš and Zuzana performing on stage in a small venue with colorful lighting">
+  </div>
+</section>
+
+<section class="section section--tight">
+  <p class="section-eyebrow">{{ t.hearForYourself }}</p>
+  <h2>{{ t.tasteOfWhatWeDo }}</h2>
+  <div class="video-grid">
+    {% for video in site.videos %}
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtubeId }}" title="Two of Us video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    {% endfor %}
+  </div>
+  <p style="margin-top:2rem;"><a class="btn btn--mustard" href="{{ locale.music }}">{{ t.moreVideosPhotos }}</a></p>
+</section>
+
+<section class="section section--tight" id="next-show">
+  <p class="section-eyebrow">{{ t.dontMissIt }}</p>
+  <h2>{{ t.nextUp }}</h2>
+  <div id="next-concert-slot" data-lang="{{ locale.code }}" data-locale="{{ locale.intlLocale }}" data-upcoming-label="{{ t.upcomingBadge }}">
+    <p class="concert-empty">{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
+  </div>
+  <p style="margin-top:1.5rem;"><a class="btn btn--outline" href="{{ locale.concerts }}">{{ t.seeFullHistory }}</a></p>
+</section>
+
+<script type="application/json" id="concerts-data">
+[{% for c in collections.concerts %}{"title": {{ c.data.title | dump | safe }}, "titleCs": {{ c.data.titleCs | dump | safe }}, "date": "{{ c.data.date | isoDate }}", "venue": {{ c.data.venue | dump | safe }}, "address": {{ c.data.address | dump | safe }}, "blurb": {{ c.data.blurb | dump | safe }}, "blurbCs": {{ c.data.blurbCs | dump | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]
+</script>
+<script src="/assets/js/concerts.js"></script>

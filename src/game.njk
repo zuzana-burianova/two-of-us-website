@@ -1,0 +1,43 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ locale.game }}"
+pageKey: game
+eleventyComputed:
+  title: "{{ locale.t.gameTitle }}"
+---
+{% set t = locale.t %}
+{% set gameStrings = {
+  "gameStart": t.gameStart,
+  "gameQuestionOf": t.gameQuestionOf,
+  "gameOf": t.gameOf,
+  "gameScore": t.gameScore,
+  "gamePlay": t.gamePlay,
+  "gameCorrect": t.gameCorrect,
+  "gameIncorrect": t.gameIncorrect,
+  "gameCorrectWas": t.gameCorrectWas,
+  "gameNext": t.gameNext,
+  "gameFinished": t.gameFinished,
+  "gameResultPrefix": t.gameResultPrefix,
+  "gameResultSuffix": t.gameResultSuffix,
+  "gameResultPerfect": t.gameResultPerfect,
+  "gameResultGood": t.gameResultGood,
+  "gameResultOk": t.gameResultOk,
+  "gameResultLow": t.gameResultLow,
+  "gamePlayAgain": t.gamePlayAgain
+} %}
+<div class="page-hero" style="text-align:center;">
+  <p class="section-eyebrow">{{ t.gameEyebrow }}</p>
+  <h1>{{ t.gameTitle }}</h1>
+  <p class="lede" style="margin-inline:auto;">{{ t.gameLede }}</p>
+</div>
+
+<section class="section section--tight">
+  <div id="game-root" class="game-root" data-strings="{{ gameStrings | dump }}"></div>
+</section>
+
+<script type="application/json" id="game-data">{{ game | dump | safe }}</script>
+<script src="/assets/js/game.js"></script>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} — {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ site[locale.code].tagline }}">
+  <link rel="canonical" href="{{ site.url }}{{ locale[pageKey] }}">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  {% for l in locales %}<link rel="alternate" hreflang="{{ l.code }}" href="{{ l[pageKey] }}">{% endfor %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{% if title %}{{ title }} — {% endif %}{{ site.name }}">
+  <meta property="og:description" content="{{ site[locale.code].tagline }}">
+  <meta property="og:image" content="{{ site.url }}/assets/images/hero-poster.jpg">
+  <meta property="og:url" content="{{ site.url }}{{ locale[pageKey] }}">
+  <meta property="og:locale" content="{% if locale.code == 'cs' %}cs_CZ{% else %}en_GB{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% if title %}{{ title }} — {% endif %}{{ site.name }}">
+  <meta name="twitter:description" content="{{ site[locale.code].tagline }}">
+  <meta name="twitter:image" content="{{ site.url }}/assets/images/hero-poster.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": {{ site.name | dump | safe }},
+    "genre": {{ site.genre | dump | safe }},
+    "foundingDate": {{ site.foundingDate | dump | safe }},
+    "foundingLocation": "Prague, Czech Republic",
+    "url": {{ site.url | dump | safe }},
+    "logo": "{{ site.url }}/assets/images/logo-black.png",
+    "image": "{{ site.url }}/assets/images/hero-poster.jpg",
+    "sameAs": [
+      {{ site.social.instagram | dump | safe }},
+      {{ site.social.youtube | dump | safe }},
+      {{ site.social.facebook | dump | safe }}
+    ],
+    "member": [
+      {% for m in site[locale.code].members %}
+      { "@type": "Person", "name": {{ m.name | dump | safe }} }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="psych-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">{{ locale.t.skipToContent }}</a>
+  <header class="site-header">
+    <nav class="nav-wrap">
+      <a class="brand" href="{{ locale.home }}">
+        <img src="/assets/images/logo.svg" alt="{{ site.name }} logo" width="44" height="44">
+        <span>{{ site.name }}</span>
+      </a>
+      <ul class="lang-switch">
+        {% for l in locales %}
+        <li><a href="{{ l[pageKey] }}" class="lang-flag{% if l.code == locale.code %} is-active{% endif %}" hreflang="{{ l.code }}" aria-label="{{ l.label }}" title="{{ l.label }}">{{ l.flag }}</a></li>
+        {% endfor %}
+      </ul>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-burger" aria-label="{{ locale.t.openMenu }}">
+        <span></span><span></span><span></span>
+      </label>
+      <ul class="nav-links">
+        <li><a href="{{ locale.about }}">{{ locale.t.navAbout }}</a></li>
+        <li><a href="{{ locale.music }}">{{ locale.t.navMusic }}</a></li>
+        <li><a href="{{ locale.concerts }}">{{ locale.t.navConcerts }}</a></li>
+        <li><a href="{{ locale.game }}">{{ locale.t.navGame }}</a></li>
+        <li><a href="{{ locale.contact }}">{{ locale.t.navContact }}</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="/assets/images/logo-white.png" alt="{{ site.name }}" class="footer-logo">
+      <p>{{ site.name }} &middot; {{ locale.t.footerLocation }}</p>
+      <ul class="social-links">
+        <li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="{{ site.social.youtube }}" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="{{ site.social.facebook }}" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+      <p class="footer-fine">&copy; {{ currentYear }} {{ site.name }}. {{ locale.t.footerTagline }}</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/reveal.js"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function (user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function () {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+permalink: "{{ locale.concerts }}"
+pageKey: concerts
+eleventyComputed:
+  title: "{{ locale.t.concertsTitle }}"
+---
+{% set t = locale.t %}
+<div class="page-hero">
+  <p class="section-eyebrow">{{ t.whereToFindUs }}</p>
+  <h1>{{ t.concertsTitle }}</h1>
+  <p class="lede">{{ t.concertsLede }}</p>
+</div>
+
+<section class="section section--tight">
+  <h2>{{ t.upcomingHeading }}</h2>
+  {% if collections.upcomingConcerts.length %}
+  <ul class="concert-list">
+    {% for item in collections.upcomingConcerts %}
+    <li class="concert-item" data-date="{{ item.data.date | isoDate }}">
+      <p class="concert-date">{{ item.data.date | dateDisplay(locale.intlLocale) }}</p>
+      <div class="concert-details">
+        <h3>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}<span class="badge-upcoming">{{ t.upcomingBadge }}</span></h3>
+        {% if item.data.venue %}<p class="concert-venue">{{ item.data.venue }}{% if item.data.address %} — {{ item.data.address }}{% endif %}</p>{% endif %}
+        {% if item.data.blurb %}<p>{% if locale.code == 'cs' %}{{ item.data.blurbCs }}{% else %}{{ item.data.blurb }}{% endif %}</p>{% endif %}
+        {% if item.data.ticketUrl %}<a class="btn btn--mustard" href="{{ item.data.ticketUrl }}" target="_blank" rel="noopener">{{ t.ticketsInfo }}</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="concert-empty">{{ t.noUpcoming }} <a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a> {{ t.noUpcomingEnd }}</p>
+  {% endif %}
+</section>
+
+<section class="section section--tight">
+  <h2>{{ t.pastHeading }}</h2>
+  <ul class="concert-list">
+    {% for item in collections.pastConcerts %}
+    <li class="concert-item" data-date="{{ item.data.date | isoDate }}">
+      <p class="concert-date">{{ item.data.date | dateDisplay(locale.intlLocale) }}</p>
+      <div class="concert-details">
+        <h3>{% if locale.code == 'cs' %}{{ item.data.titleCs }}{% else %}{{ item.data.title }}{% endif %}</h3>
+        {% if item.data.venue %}<p class="concert-venue">{{ item.data.venue }}{% if item.data.address %} — {{ item.data.address }}{% endif %}</p>{% endif %}
+        {% if item.data.blurb %}<p>{% if locale.code == 'cs' %}{{ item.data.blurbCs }}{% else %}{{ item.data.blurb }}{% endif %}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<script src="/assets/js/concerts.js"></script>
