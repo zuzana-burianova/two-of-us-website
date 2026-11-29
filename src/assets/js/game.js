@@ -5,6 +5,7 @@
 
   var t = JSON.parse(root.getAttribute("data-strings"));
   var questions = JSON.parse(dataEl.textContent);
+  var ROUND_SIZE = 5;
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -37,7 +38,8 @@
   }
 
   function startGame() {
-    state.order = shuffle(questions.map(function (q, i) { return i; }));
+    var pool = shuffle(questions.map(function (q, i) { return i; }));
+    state.order = pool.slice(0, Math.min(ROUND_SIZE, pool.length));
     state.index = 0;
     state.score = 0;
     renderQuestion();
@@ -51,7 +53,7 @@
 
     root.innerHTML =
       '<div class="game-card">' +
-      '<div class="game-progress">' + escapeHtml(t.gameQuestionOf) + " " + (state.index + 1) + " " + escapeHtml(t.gameOf) + " " + questions.length +
+      '<div class="game-progress">' + escapeHtml(t.gameQuestionOf) + " " + (state.index + 1) + " " + escapeHtml(t.gameOf) + " " + state.order.length +
       '<span class="game-score-badge">' + escapeHtml(t.gameScore) + ": " + state.score + "</span>" +
       "</div>" +
       '<button class="game-play-btn" type="button" aria-label="' + escapeHtml(t.gamePlay) + '">' +
@@ -95,7 +97,7 @@
     });
 
     var feedback = root.querySelector(".game-feedback");
-    var isLast = state.index === questions.length - 1;
+    var isLast = state.index === state.order.length - 1;
     feedback.innerHTML =
       '<p class="' + (isCorrect ? "game-feedback-correct" : "game-feedback-incorrect") + '">' +
       (isCorrect ? escapeHtml(t.gameCorrect) : escapeHtml(t.gameIncorrect) + " " + escapeHtml(t.gameCorrectWas) + ": " + escapeHtml(correctAnswer)) +
@@ -114,7 +116,7 @@
 
   function renderResults() {
     var score = state.score;
-    var total = questions.length;
+    var total = state.order.length;
     var ratio = score / total;
     var message;
     if (score === total) message = t.gameResultPerfect;
@@ -131,7 +133,7 @@
       "</div>";
     root.querySelector(".game-again-btn").addEventListener("click", startGame);
 
-    if (score === questions.length) {
+    if (score === state.order.length) {
       fireConfetti();
     }
   }
