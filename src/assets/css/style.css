@@ -280,26 +280,6 @@ img { max-width: 100%; display: block; }
   object-fit: cover;
   object-position: center 30%;
 }
-.hero-sound-toggle {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 3;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  background: rgba(27, 24, 19, 0.45);
-  backdrop-filter: blur(4px);
-  color: #fff;
-  font-size: 1.3rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-.hero-sound-toggle:hover { background: rgba(27, 24, 19, 0.7); transform: scale(1.06); }
 .hero-bg::after {
   content: "";
   position: absolute; inset: 0;

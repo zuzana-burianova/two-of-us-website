@@ -1,21 +1,27 @@
 (function () {
   var video = document.getElementById("hero-video");
-  var toggle = document.getElementById("hero-sound-toggle");
-  if (!video || !toggle) return;
+  if (!video) return;
 
-  var onLabel = toggle.getAttribute("data-sound-on-label");
-  var offLabel = toggle.getAttribute("data-sound-off-label");
-  var icon = toggle.querySelector(".hero-sound-icon");
+  // The hero background loop is built from 20 distinct 5-second segments
+  // concatenated together. Start playback at a random segment on each page
+  // load so repeat visitors don't always see the same opening shot. Once the
+  // video reaches its natural end it loops back to true position 0 and plays
+  // straight through, which is expected and fine.
+  var SEGMENT_COUNT = 20;
+  var SEGMENT_LENGTH = 5;
 
-  toggle.addEventListener("click", function () {
-    video.muted = !video.muted;
-    if (!video.muted) {
-      video.play().catch(function () {
-        video.muted = true;
-      });
+  function randomizeStart() {
+    var offset = Math.floor(Math.random() * SEGMENT_COUNT) * SEGMENT_LENGTH;
+    try {
+      video.currentTime = offset;
+    } catch (err) {
+      // Some browsers throw if metadata isn't loaded yet; retry once it is.
     }
-    var isMuted = video.muted;
-    icon.textContent = isMuted ? "🔇" : "🔊";
-    toggle.setAttribute("aria-label", isMuted ? onLabel : offLabel);
-  });
+  }
+
+  if (video.readyState >= 1) {
+    randomizeStart();
+  } else {
+    video.addEventListener("loadedmetadata", randomizeStart, { once: true });
+  }
 })();

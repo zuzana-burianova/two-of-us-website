@@ -91,9 +91,7 @@
       "gameResultGood": "Pěkné ucho! Pár koncertů navíc a budeš expert. 🎸",
       "gameResultOk": "Slušný začátek. Čas pustit si nás znovu na YouTube. 🎧",
       "gameResultLow": "No, aspoň si teď tu hudbu pustíš podruhé. 😄",
-      "gamePlayAgain": "Hrát znovu",
-      "soundOn": "Zapnout zvuk",
-      "soundOff": "Vypnout zvuk"
+      "gamePlayAgain": "Hrát znovu"
     },
     "game": "/hra/"
   },
@@ -189,9 +187,7 @@
       "gameResultGood": "Good ear! A few more concerts and you'll be an expert. 🎸",
       "gameResultOk": "Decent start. Might be time to replay us on YouTube. 🎧",
       "gameResultLow": "Well, now you've got an excuse to listen again. 😄",
-      "gamePlayAgain": "Play again",
-      "soundOn": "Turn sound on",
-      "soundOff": "Turn sound off"
+      "gamePlayAgain": "Play again"
     },
     "game": "/en/game/"
   }
