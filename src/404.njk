@@ -4,10 +4,10 @@ title: 404
 permalink: /404.html
 pageKey: home
 eleventyComputed:
-  locale: "{{ locales[0] }}"
+  locale: "{{ activeLocales[0] }}"
 ---
 <div class="page-hero" style="text-align:center;">
-  {% for l in locales %}
+  {% for l in activeLocales %}
   <p class="section-eyebrow">{{ l.t.notFoundEyebrow }}</p>
   <h1>{{ l.t.notFoundTitle }}</h1>
   <p class="lede" style="margin-inline:auto;">{{ l.t.notFoundLede }}</p>

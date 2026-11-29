@@ -100,11 +100,11 @@
     "flag": "🇬🇧",
     "label": "English",
     "intlLocale": "en-GB",
-    "home": "/en/",
-    "about": "/en/about/",
-    "music": "/en/music/",
-    "concerts": "/en/concerts/",
-    "contact": "/en/contact/",
+    "home": "/",
+    "about": "/about/",
+    "music": "/music/",
+    "concerts": "/concerts/",
+    "contact": "/contact/",
     "t": {
       "navAbout": "About",
       "navMusic": "Music",
@@ -189,6 +189,6 @@
       "gameResultLow": "Well, now you've got an excuse to listen again. 😄",
       "gamePlayAgain": "Play again"
     },
-    "game": "/en/game/"
+    "game": "/game/"
   }
 ]
