@@ -24,10 +24,10 @@
     { "youtubeId": "SPKqnAW4nK8" }
   ],
   "gallery": [
-    { "src": "/assets/images/hero-stage.jpg", "alt": { "en": "Two of Us performing live under coloured stage lights", "cs": "Two of Us hrají naživo v barevně nasvíceném klubu" } },
+    { "src": "/assets/images/backdoors-still.jpg", "alt": { "en": "Two of Us performing at Backdoors Bar under blue and red stage lights", "cs": "Two of Us hrají v Backdoors Bar v modro-červeném nasvícení" } },
     { "src": "/assets/images/live-vertical.jpg", "alt": { "en": "Close-up of Two of Us performing", "cs": "Detailní záběr z koncertu Two of Us" } },
-    { "src": "/assets/images/bw-stage.jpg", "alt": { "en": "Black and white photo of Two of Us singing together", "cs": "Černobílá fotka Two of Us při společném zpěvu" } },
-    { "src": "/assets/images/lennon-wall.jpg", "alt": { "en": "Tomáš and Zuzana at Prague's Lennon Wall", "cs": "Tomáš a Zuzana u pražské Lennonovy zdi" } },
+    { "src": "/assets/images/milicov-still.jpg", "alt": { "en": "Two of Us performing outdoors in front of Milíčov chapel", "cs": "Two of Us hrají venku před Milíčovou kaplí" } },
+    { "src": "/assets/images/lennon-wall.jpg", "alt": { "en": "Tomáš and Zuzana at Prague's Lennon Wall", "cs": "Tomáš a Zuzana u pražské Lennonovy zdi" }, "focus": "center 78%" },
     { "src": "/assets/images/studio.jpg", "alt": { "en": "Two of Us performing live under a vaulted stone ceiling", "cs": "Two of Us hrají naživo pod klenutým kamenným stropem" } },
     { "src": "/assets/images/outdoor-jam.jpg", "alt": { "en": "Outdoor instrument setup before a park jam session", "cs": "Nástroje nachystané na hraní v parku" } },
     { "src": "/assets/images/stage-duo-mirror.jpg", "alt": { "en": "Tomáš and Zuzana performing on a small stage with colourful lights", "cs": "Tomáš a Zuzana hrají na malém pódiu v barevném nasvícení" } }

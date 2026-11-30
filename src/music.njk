@@ -53,7 +53,7 @@ eleventyComputed:
   <div class="gallery" id="photo-gallery">
     {% for img in site.gallery %}
     <a href="{{ img.src }}" data-lightbox-index="{{ loop.index0 }}">
-      <img src="{{ img.src }}" alt="{{ img.alt[locale.code] }}" loading="lazy">
+      <img src="{{ img.src }}" alt="{{ img.alt[locale.code] }}" loading="lazy" style="object-position: {{ img.focus | default('center') }};">
     </a>
     {% endfor %}
   </div>
@@ -62,10 +62,21 @@ eleventyComputed:
   </p>
 </section>
 
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="{{ t.photosHeading }}">
   <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
   <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#10094;</button>
-  <img class="lightbox-img" src="" alt="">
+  <div class="lightbox-stage">
+    <p class="lightbox-counter"></p>
+    <img class="lightbox-img" src="" alt="">
+    <p class="lightbox-caption"></p>
+  </div>
   <button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">&#10095;</button>
+  <div class="lightbox-filmstrip">
+    {% for img in site.gallery %}
+    <button type="button" class="lightbox-thumb" data-thumb-index="{{ loop.index0 }}" aria-label="{{ t.goToPhoto }} {{ loop.index }}">
+      <img src="{{ img.src }}" alt="" loading="lazy">
+    </button>
+    {% endfor %}
+  </div>
 </div>
 <script src="/assets/js/lightbox.js"></script>
