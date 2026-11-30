@@ -25,12 +25,12 @@
   ],
   "gallery": [
     { "src": "/assets/images/backdoors-still.jpg", "alt": { "en": "Two of Us performing at Backdoors Bar under blue and red stage lights", "cs": "Two of Us hrají v Backdoors Bar v modro-červeném nasvícení" } },
-    { "src": "/assets/images/live-vertical.jpg", "alt": { "en": "Close-up of Two of Us performing", "cs": "Detailní záběr z koncertu Two of Us" } },
-    { "src": "/assets/images/milicov-still.jpg", "alt": { "en": "Two of Us performing outdoors in front of Milíčov chapel", "cs": "Two of Us hrají venku před Milíčovou kaplí" } },
+    { "src": "/assets/images/live-vertical.jpg", "alt": { "en": "Two of Us performing at Mrtvej Králík, under the bar's dead-rabbit mural", "cs": "Two of Us hrají v baru Mrtvej Králík, pod malbou mrtvého králíka" } },
+    { "src": "/assets/images/milicov-still.jpg", "alt": { "en": "Two of Us performing under a tent outside Milíčov chapel", "cs": "Two of Us hrají pod stanem před Milíčovou kaplí" } },
     { "src": "/assets/images/lennon-wall.jpg", "alt": { "en": "Tomáš and Zuzana at Prague's Lennon Wall", "cs": "Tomáš a Zuzana u pražské Lennonovy zdi" }, "focus": "center 78%" },
-    { "src": "/assets/images/studio.jpg", "alt": { "en": "Two of Us performing live under a vaulted stone ceiling", "cs": "Two of Us hrají naživo pod klenutým kamenným stropem" } },
-    { "src": "/assets/images/outdoor-jam.jpg", "alt": { "en": "Outdoor instrument setup before a park jam session", "cs": "Nástroje nachystané na hraní v parku" } },
-    { "src": "/assets/images/stage-duo-mirror.jpg", "alt": { "en": "Tomáš and Zuzana performing on a small stage with colourful lights", "cs": "Tomáš a Zuzana hrají na malém pódiu v barevném nasvícení" } }
+    { "src": "/assets/images/studio.jpg", "alt": { "en": "Two of Us performing at The Stage Prague, under its vaulted stone ceiling", "cs": "Two of Us hrají v The Stage Prague, pod klenutým kamenným stropem" } },
+    { "src": "/assets/images/outdoor-jam.jpg", "alt": { "en": "Instruments lined up and ready before an open-air park session", "cs": "Nástroje nachystané a připravené před koncertem v parku" } },
+    { "src": "/assets/images/stage-duo-mirror.jpg", "alt": { "en": "Two of Us performing at Mandragora, framed by the bar's ornate mirror", "cs": "Two of Us hrají v baru Mandragora, orámováni jeho zdobeným zrcadlem" } }
   ],
   "en": {
     "tagline": "Sixties songs, proper harmonies, and a logo spray-painted on Prague's Lennon Wall.",
