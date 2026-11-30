@@ -25,11 +25,12 @@
     var link = links[current];
     var innerImg = link.querySelector("img");
     var alt = innerImg ? innerImg.alt : "";
+    var captionText = link.getAttribute("data-caption") || alt;
 
     function apply() {
       img.src = link.getAttribute("href");
       img.alt = alt;
-      caption.textContent = alt;
+      caption.textContent = captionText;
       counter.textContent = (current + 1) + " / " + links.length;
       thumbs.forEach(function (t, i) {
         t.classList.toggle("is-active", i === current);

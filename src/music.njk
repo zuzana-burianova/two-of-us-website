@@ -52,7 +52,7 @@ eleventyComputed:
   <h2>{{ t.photosHeading }}</h2>
   <div class="gallery" id="photo-gallery">
     {% for img in site.gallery %}
-    <a href="{{ img.src }}" data-lightbox-index="{{ loop.index0 }}">
+    <a href="{{ img.src }}" data-lightbox-index="{{ loop.index0 }}" data-caption="{{ img.caption[locale.code] }}">
       <img src="{{ img.src }}" alt="{{ img.alt[locale.code] }}" loading="lazy" style="object-position: {{ img.focus | default('center') }};">
     </a>
     {% endfor %}
