@@ -9,19 +9,28 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  // A concert stays "upcoming" for its entire calendar day, regardless of its
+  // start time, and only becomes "past" the following day. Comparisons are
+  // date-only (local midnight), never time-of-day.
+  function startOfDay(d) {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+  }
+
   eleventyConfig.addCollection("upcomingConcerts", (collectionApi) => {
-    const now = new Date();
+    const today = startOfDay(new Date());
     return collectionApi
       .getFilteredByGlob("src/concerts/*.md")
-      .filter((item) => new Date(item.data.date) >= now)
+      .filter((item) => startOfDay(item.data.date) >= today)
       .sort((a, b) => new Date(a.data.date) - new Date(b.data.date));
   });
 
   eleventyConfig.addCollection("pastConcerts", (collectionApi) => {
-    const now = new Date();
+    const today = startOfDay(new Date());
     return collectionApi
       .getFilteredByGlob("src/concerts/*.md")
-      .filter((item) => new Date(item.data.date) < now)
+      .filter((item) => startOfDay(item.data.date) < today)
       .sort((a, b) => new Date(b.data.date) - new Date(a.data.date));
   });
 

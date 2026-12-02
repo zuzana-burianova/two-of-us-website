@@ -7,8 +7,8 @@
   --mustard: #e8972c;
   --mustard-deep: #c9761a;
   --mustard-text: #8a4d0f;
-  --teal: #2c6e73;
-  --coral: #c84538;
+  --teal: #256267;
+  --coral: #a33429;
   --cream-rgb: 246, 241, 228;
   --radius: 18px;
   --shadow: 0 10px 30px -12px rgba(27, 24, 19, 0.35);
@@ -939,7 +939,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.5em;
-  opacity: 0.6;
+  opacity: 1;
   margin-left: 0.15em;
   vertical-align: super;
 }
