@@ -14,7 +14,7 @@
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+    { threshold: 0, rootMargin: "0px 0px -40px 0px" }
   );
 
   targets.forEach(function (el, i) {
@@ -28,4 +28,21 @@
       observer.observe(el);
     }
   });
+
+  // Safety net: mobile Safari can restore a page from the back/forward cache
+  // mid-animation, or occasionally skip an intersection callback on a fast
+  // scroll. Sweep once after load and once on bfcache restore so nothing is
+  // ever left permanently invisible.
+  function revealAnythingInView() {
+    targets.forEach(function (el) {
+      if (el.classList.contains("is-visible")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add("is-visible");
+        observer.unobserve(el);
+      }
+    });
+  }
+  window.addEventListener("pageshow", revealAnythingInView);
+  window.setTimeout(revealAnythingInView, 1200);
 })();
