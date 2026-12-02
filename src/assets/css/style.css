@@ -387,6 +387,39 @@ img { max-width: 100%; display: block; }
   max-width: 46ch;
   color: var(--cream-deep);
 }
+
+/* On narrow viewports a full-bleed overlay hero forces a brutal center-crop
+   (a 16:9 clip inside a portrait box can lose well over half its width),
+   which regularly cuts a performer out of frame or leaves just gear/empty
+   wall visible. Below this breakpoint the video is shown at its true 16:9
+   ratio (no crop at all) with the text moved into a solid panel underneath
+   instead of overlaid on top of it. */
+@media (max-width: 720px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+  }
+  .scroll-cue { display: none; }
+  .hero-bg {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+  .hero-bg video {
+    position: absolute;
+    object-position: center;
+  }
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(27,24,19,0) 75%, rgba(27,24,19,0.9) 100%);
+  }
+  .hero-content {
+    position: static;
+    background: var(--ink);
+    padding: 2rem 1.5rem 2.5rem;
+  }
+}
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
 /* ---------- Cards / grids ---------- */
@@ -545,6 +578,34 @@ img { max-width: 100%; display: block; }
   font-size: clamp(1rem, 2vw, 1.15rem);
   max-width: 46ch;
   color: var(--cream-deep);
+}
+
+/* Same reasoning as the hero: avoid a brutal center-crop of 16:9 footage on
+   narrow viewports by showing it at its true ratio with the caption below
+   instead of overlaid on top of it. */
+@media (max-width: 720px) {
+  .music-feature {
+    display: block;
+    min-height: 0;
+  }
+  .music-feature-bg {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+  .music-feature-bg video {
+    position: absolute;
+    object-position: center;
+  }
+  .music-feature-bg::after {
+    background: linear-gradient(180deg, rgba(27,24,19,0) 75%, rgba(27,24,19,0.9) 100%);
+  }
+  .music-feature-content {
+    position: static;
+    background: var(--ink);
+    padding: 1.5rem 1.5rem 2rem;
+  }
 }
 
 /* ---------- Concerts ---------- */
