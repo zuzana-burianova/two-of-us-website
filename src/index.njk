@@ -6,8 +6,6 @@ pagination:
   alias: locale
 permalink: "{{ locale.home }}"
 pageKey: home
-eleventyComputed:
-  title: "{{ locale.t.whoWeAre }}"
 ---
 {% set t = locale.t %}{% set s = site[locale.code] %}
 <section class="hero">

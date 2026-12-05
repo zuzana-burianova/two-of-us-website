@@ -17,5 +17,6 @@
     var isMuted = video.muted;
     icon.textContent = isMuted ? "🔇" : "🔊";
     toggle.setAttribute("aria-label", isMuted ? onLabel : offLabel);
+    toggle.classList.toggle("is-playing", !isMuted);
   });
 })();
