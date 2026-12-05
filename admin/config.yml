@@ -1,0 +1,117 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "concerts"
+    label: "Concerts"
+    label_singular: "Concert"
+    folder: "src/concerts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} — {{title}} @ {{venue}}"
+    sortable_fields: ["date", "title", "venue"]
+    fields:
+      - { label: "Title (English)", name: "title", widget: "string", hint: "A short, fun name for the show" }
+      - { label: "Title (Czech)", name: "titleCs", widget: "string" }
+      - { label: "Date & time", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss" }
+      - { label: "Venue name", name: "venue", widget: "string", required: false }
+      - { label: "Venue address", name: "address", widget: "string", required: false }
+      - { label: "Short description (English)", name: "blurb", widget: "text", required: false }
+      - { label: "Short description (Czech)", name: "blurbCs", widget: "text", required: false }
+      - { label: "Tickets / event link", name: "ticketUrl", widget: "string", required: false, hint: "Optional link to a Facebook event, ticket page, etc." }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "site"
+        label: "Band Info"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Band name", name: "name", widget: "string" }
+          - label: "Social links"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Instagram URL", name: "instagram", widget: "string" }
+              - { label: "YouTube URL", name: "youtube", widget: "string" }
+              - { label: "Facebook URL", name: "facebook", widget: "string" }
+          - label: "Featured videos"
+            name: "videos"
+            widget: "list"
+            summary: "{{fields.youtubeId}}"
+            fields:
+              - { label: "YouTube video ID", name: "youtubeId", widget: "string", hint: "The part after youtu.be/ or watch?v= in the video URL" }
+          - label: "Photo gallery"
+            name: "gallery"
+            widget: "list"
+            summary: "{{fields.src}}"
+            fields:
+              - { label: "Image", name: "src", widget: "image" }
+              - label: "Description (for accessibility)"
+                name: "alt"
+                widget: "object"
+                fields:
+                  - { label: "English", name: "en", widget: "string" }
+                  - { label: "Czech", name: "cs", widget: "string" }
+          - label: "English content"
+            name: "en"
+            widget: "object"
+            fields:
+              - { label: "Tagline (shown on homepage)", name: "tagline", widget: "string" }
+              - { label: "Intro sentence", name: "intro", widget: "text" }
+              - { label: "Origin story", name: "originStory", widget: "text" }
+              - { label: "Instruments note", name: "instrumentsNote", widget: "text" }
+              - { label: "Gigging note", name: "gigNote", widget: "text" }
+              - label: "Band members"
+                name: "members"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Role / instruments", name: "role", widget: "string" }
+              - label: "Fun facts"
+                name: "facts"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Czech content"
+            name: "cs"
+            widget: "object"
+            fields:
+              - { label: "Tagline (shown on homepage)", name: "tagline", widget: "string" }
+              - { label: "Intro sentence", name: "intro", widget: "text" }
+              - { label: "Origin story", name: "originStory", widget: "text" }
+              - { label: "Instruments note", name: "instrumentsNote", widget: "text" }
+              - { label: "Gigging note", name: "gigNote", widget: "text" }
+              - label: "Band members"
+                name: "members"
+                widget: "list"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Role / instruments", name: "role", widget: "string" }
+              - label: "Fun facts"
+                name: "facts"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+
+      - name: "repertoire"
+        label: "Repertoire (what we play)"
+        file: "src/_data/repertoire.json"
+        fields:
+          - label: "Artists"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.artist}} — {{fields.count}}"
+            fields:
+              - { label: "Artist", name: "artist", widget: "string" }
+              - { label: "Number of songs", name: "count", widget: "number", value_type: "int" }
